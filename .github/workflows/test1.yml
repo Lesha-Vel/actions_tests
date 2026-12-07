@@ -20,4 +20,4 @@ jobs:
           ls ${{ github.workspace }}
       - run: echo "🍏 This job's status is ${{ job.status }}."
       - run: echo the \$TESTVAR value is $TESTVAR
-      - run : echo the secret is $TESTSECRET
+      - run : echo "the secret is ${#TESTSECRET}"
