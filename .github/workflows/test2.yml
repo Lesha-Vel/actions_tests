@@ -16,6 +16,10 @@ jobs:
       attestations: write
       id-token: write
     steps:
+      - name: load buildx
+        uses: setup-buildx-action@v4
+        with: 
+          driver: docker
       - name: save latest alpine version
         run: |
           RES=docker buildx imagetools inspect alpine:latest --format '{{json .Manifest.Digest}}' | tr -d '"'
