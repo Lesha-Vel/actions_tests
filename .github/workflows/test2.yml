@@ -20,5 +20,5 @@ jobs:
         run: curl -sSL https://get.docker.com/ | CHANNEL=stable sudo sh
       - name: save latest alpine version
         run: |
-          RES=buildx imagetools inspect alpine:3 --format '{{json .Manifest.Digest}}' | tr -d '"'
+          RES=docker buildx imagetools inspect alpine:3 --format '{{json .Manifest.Digest}}' | tr -d '"'
           echo "alpine_ver=$RES" >> "$GITHUB_OUTPUT"
