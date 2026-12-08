@@ -16,10 +16,8 @@ jobs:
       attestations: write
       id-token: write
     steps:
-      - name: load buildx
-        uses: docker/setup-buildx-action@v4
-        with: 
-          driver: docker
+      - name: install docker
+        run: curl -sSL https://get.docker.com/ | CHANNEL=stable sudo sh
       - name: save latest alpine version
         run: |
           RES=buildx imagetools inspect alpine:3 --format '{{json .Manifest.Digest}}' | tr -d '"'
