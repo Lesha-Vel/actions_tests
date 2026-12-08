@@ -22,5 +22,5 @@ jobs:
           driver: docker
       - name: save latest alpine version
         run: |
-          RES=docker buildx imagetools inspect alpine:latest --format '{{json .Manifest.Digest}}' | tr -d '"'
+          RES=buildx imagetools inspect alpine:3 --format '{{json .Manifest.Digest}}' | tr -d '"'
           echo "alpine_ver=$RES" >> "$GITHUB_OUTPUT"
