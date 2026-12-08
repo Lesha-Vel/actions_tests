@@ -1,0 +1,22 @@
+name: test2
+
+on:
+  [workflow_dispatch]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+    steps:
+      - name: save latest alpine version
+        run: |
+          RES=docker buildx imagetools inspect alpine:latest --format '{{json .Manifest.Digest}}' | tr -d '"'
+          echo "alpine_ver=$RES" >> "$GITHUB_OUTPUT"

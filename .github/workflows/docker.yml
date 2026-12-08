@@ -1,7 +1,7 @@
 name: Create and publish a Docker image
 
 on:
-  [push]
+  [workflow_dispatch]
 
 env:
   REGISTRY: ghcr.io
@@ -16,6 +16,10 @@ jobs:
       attestations: write
       id-token: write
     steps:
+      - name: save latest alpine version
+        run: |
+          RES=docker buildx imagetools inspect alpine:latest --format '{{json .Manifest.Digest}}' | tr -d '"'
+          echo "alpine_ver=$RES" >> "$GITHUB_OUTPUT"
       - name: Checkout repository
         uses: actions/checkout@v6
       - name: Log in to the Container registry
