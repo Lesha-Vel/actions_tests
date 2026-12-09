@@ -18,10 +18,10 @@ jobs:
     steps:
       # - name: setup-buildx-action
         # uses: docker/setup-buildx-action
-      - name: install crane
-        uses: imjasonh/setup-crane@v0.1
+      # - name: install crane
+        # uses: imjasonh/setup-crane@v0.1
       - name: save latest alpine version
         run: |
-          RES=$(crane digest alpine:3)
+          RES=$(docker buildx imagetools inspect alpine:3 --format '{{json .Manifest.Digest}}' | tr -d '"')
           echo "ALPINE_VER=$RES"
           echo "ALPINE_VER=$RES" >> "$GITHUB_OUTPUT"
