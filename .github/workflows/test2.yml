@@ -23,4 +23,5 @@ jobs:
       - name: save latest alpine version
         run: |
           RES=$(crane digest alpine:3)
-          echo "alpine_ver=$RES" >> "$GITHUB_OUTPUT"
+          echo "ALPINE_VER=$RES"
+          echo "ALPINE_VER=$RES" >> "$GITHUB_OUTPUT"
