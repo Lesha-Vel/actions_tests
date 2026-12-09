@@ -16,12 +16,15 @@ jobs:
       attestations: write
       id-token: write
     steps:
-      # - name: setup-buildx-action
-        # uses: docker/setup-buildx-action
-      # - name: install crane
-        # uses: imjasonh/setup-crane@v0.1
-      - name: save latest alpine version
+      - name: setup cache
+        uses: actions/cache@v6
+        with:
+          key: python-version
+          path: ~/python-image-version.txt
+      - name: print cached image
+        run: cat ~/python-image-version.txt
+      - name: save latest python version
         run: |
-          RES=$(docker buildx imagetools inspect alpine:3 --format '{{json .Manifest.Digest}}' | tr -d '"')
+          RES=$(docker buildx imagetools inspect python:3.12-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
           echo "ALPINE_VER=$RES"
-          echo "ALPINE_VER=$RES" >> "$GITHUB_OUTPUT"
+          echo "ALPINE_VER=$RES" > ~/python-image-version.txt
