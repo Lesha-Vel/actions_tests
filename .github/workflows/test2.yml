@@ -22,7 +22,7 @@ jobs:
           key: python-version
           path: ~/python-image-version.txt
       - name: print cached image
-        run: cat ~/python-image-version.txt
+        run: cat ~/python-image-version.txt || echo none
       - name: save latest python version
         run: |
           RES=$(docker buildx imagetools inspect python:3.12-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
