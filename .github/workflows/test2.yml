@@ -21,10 +21,14 @@ jobs:
         with:
           key: python-version
           path: ~/python-image-version.txt
-      - name: print cached image
-        run: cat ~/python-image-version.txt || echo none
       - name: save latest python version
         run: |
+          PREV_RES=$(cat ~/python-image-version.txt || echo none)
           RES=$(docker buildx imagetools inspect python:3.12-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
+          if [[ "$PREV_RES" == "$RES" ]]; then
+            echo equals
+          else
+            echo not equals
+          fi
           echo "ALPINE_VER=$RES"
           echo "ALPINE_VER=$RES" > ~/python-image-version.txt
