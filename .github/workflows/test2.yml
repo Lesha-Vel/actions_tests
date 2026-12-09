@@ -32,4 +32,4 @@ jobs:
           fi
           echo "ALPINE_VER=$RES"
           echo "OLD VER=$PREV_RES"
-          echo "ALPINE_VER=$RES" > ~/python-image-version.txt
+          echo $RES > ~/python-image-version.txt
