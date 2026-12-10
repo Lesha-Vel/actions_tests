@@ -25,7 +25,7 @@ jobs:
           GH_TOKEN: ${{ secrets.VARS_TOKEN }}
         run: |
           PREV_RES="${{ vars.ALPINE_VER }}"
-          RES=$(docker buildx imagetools inspect python:3.12-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
+          RES=$(docker buildx imagetools inspect python:3.13-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
           if [[ "$PREV_RES" == "$RES" ]]; then
             echo equals
             echo "changed=false" >> "$GITHUB_OUTPUT"
