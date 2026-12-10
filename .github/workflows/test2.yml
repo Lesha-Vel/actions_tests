@@ -16,14 +16,11 @@ jobs:
       attestations: write
       id-token: write
     steps:
-      - name: setup cache
-        uses: actions/cache@v6
-        with:
-          key: python-version
-          path: ~/python-image-version.txt
       - name: save latest python version
+        env: 
+          GH_TOKEN: ${{ secrets.VARS_TOKEN }}
         run: |
-          PREV_RES=$(cat ~/python-image-version.txt || echo none)
+          PREV_RES=${{ vars.ALPINE_VER }}
           RES=$(docker buildx imagetools inspect python:3.12-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
           if [[ "$PREV_RES" == "$RES" ]]; then
             echo equals
@@ -32,4 +29,4 @@ jobs:
           fi
           echo "ALPINE_VER=$RES"
           echo "OLD VER=$PREV_RES"
-          echo -n $RES > ~/python-image-version.txt
+          gh variable set ALPINE_VER -b $RES
