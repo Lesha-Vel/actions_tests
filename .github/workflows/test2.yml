@@ -39,3 +39,8 @@ jobs:
       - name: print previous step result
         run: |
           echo ${{ steps.save.outputs.changed }}
+          if ${{ steps.save.outputs.changed }} == "true"; then
+            echo changed
+          else
+            echo not changed
+          fi
