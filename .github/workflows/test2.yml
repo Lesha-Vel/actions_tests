@@ -56,3 +56,6 @@ jobs:
           else
             echo not changed
           fi
+      - name: run if changed
+        if: steps.check-updates.outputs.changed == 'true'
+        run: echo will run
