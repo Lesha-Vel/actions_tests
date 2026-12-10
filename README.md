@@ -1,3 +1,5 @@
+# THIS REPO IS ONLY FOR TESTING, PLEASE DO NOT USE
+
 ## Luanti-Discord Relay `[discord_bridge]`
 
 # THIS README FILE IS WORK IN PROGRESS, will be fixed soon
