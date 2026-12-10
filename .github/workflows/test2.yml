@@ -18,28 +18,26 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v6
-      # - name: s
-      - name: save latest python version
-        id: save
+      - name: check for updates
+        id: check-updates
         env: 
           GH_TOKEN: ${{ secrets.VARS_TOKEN }}
         run: |
+          CHECK_RESULT="changed=false"
           PREV_RES="${{ vars.ALPINE_VER }}"
           RES=$(docker buildx imagetools inspect python:3.13-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
-          if [[ "$PREV_RES" == "$RES" ]]; then
-            echo equals
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo not equals
+          if [ "$PREV_RES" != "$RES" ]; then
+            echo image updated
+            CHECK_RESULT="changed=true"
           fi
           echo "ALPINE_VER=$RES"
           echo "OLD VER=$PREV_RES"
           gh variable set ALPINE_VER -b "$RES"
+          echo "$CHECK_RESULT" >> "$GITHUB_OUTPUT"
       - name: print previous step result
         run: |
-          echo ${{ steps.save.outputs.changed }}
-          if ${{ steps.save.outputs.changed }} == "true"; then
+          echo ${{ steps.check-updates.outputs.changed }}
+          if ${{ steps.check-updates.outputs.changed }} == "true"; then
             echo changed
           else
             echo not changed
