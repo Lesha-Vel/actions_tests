@@ -30,8 +30,6 @@ jobs:
             echo image updated
             CHECK_RESULT="changed=true"
           fi
-          echo "IMAGE_VERSION=$IMAGE_VERSION"
-          echo "PREVIOUS_IMAGE_VERSION=$PREVIOUS_IMAGE_VERSION"
           gh variable set PYTHON_IMAGE_VERSION -b "$IMAGE_VERSION"
 
           PREVIOUS_DISCORDPY_VERSION="${{ vars.DISCORDPY_VER }}"
@@ -40,8 +38,6 @@ jobs:
             echo discord.py updated
             CHECK_RESULT="changed=true"
           fi
-          echo "DISCORDPY_VERSION=$DISCORDPY_VERSION"
-          echo "PREVIOUS_DISCORDPY_VERSION=$PREVIOUS_DISCORDPY_VERSION"
           gh variable set DISCORDPY_VER -b "$DISCORDPY_VERSION"
 
           PREVIOUS_AIOHTTP_VERSION="${{ vars.AIOHTTP_VER }}"
@@ -50,8 +46,6 @@ jobs:
             echo aiohttp updated
             CHECK_RESULT="changed=true"
           fi
-          echo "AIOHTTP_VERSION=$AIOHTTP_VERSION"
-          echo "PREVIOUS_AIOHTTP_VERSION=$PREVIOUS_AIOHTTP_VERSION"
           gh variable set AIOHTTP_VER -b "$AIOHTTP_VERSION"
 
           echo "$CHECK_RESULT" >> "$GITHUB_OUTPUT"
