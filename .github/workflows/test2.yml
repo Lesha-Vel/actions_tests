@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      changed: ${{ steps.check-updates.outputs.changed }}
     steps:
       - name: checkout
         uses: actions/checkout@v6
