@@ -24,19 +24,20 @@ jobs:
           GH_TOKEN: ${{ secrets.VARS_TOKEN }}
         run: |
           CHECK_RESULT="changed=false"
-          PREV_RES="${{ vars.ALPINE_VER }}"
-          RES=$(docker buildx imagetools inspect python:3.13-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
-          if [ "$PREV_RES" != "$RES" ]; then
+          PREVIOUS_IMAGE_VERSION="${{ vars.PYTHON_IMAGE_VERSION }}"
+          IMAGE_VERSION=$(docker buildx imagetools inspect python:3.13-alpine --format '{{json .Manifest.Digest}}' | tr -d '"')
+          if [ "$PREVIOUS_IMAGE_VERSION" != "$IMAGE_VERSION" ]; then
             echo image updated
             CHECK_RESULT="changed=true"
           fi
-          echo "ALPINE_VER=$RES"
-          echo "OLD VER=$PREV_RES"
-          gh variable set ALPINE_VER -b "$RES"
+          echo "PYTHON_IMAGE_VERSION=$IMAGE_VERSION"
+          echo "OLD VER=$PREVIOUS_IMAGE_VERSION"
+          gh variable set PYTHON_IMAGE_VERSION -b "$IMAGE_VERSION"
+
+          PREVIOUS_DISCORDPY_VERSION="${{ vars.DISCORDPY_VER }}"
           echo "$CHECK_RESULT" >> "$GITHUB_OUTPUT"
       - name: print previous step result
         run: |
-          echo ${{ steps.check-updates.outputs.changed }}
           if ${{ steps.check-updates.outputs.changed }} == "true"; then
             echo changed
           else
