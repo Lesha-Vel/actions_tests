@@ -16,6 +16,8 @@ jobs:
       attestations: write
       id-token: write
     steps:
+      - name: Check out repository code
+        uses: actions/checkout@v6
       - name: save latest python version
         env: 
           GH_TOKEN: ${{ secrets.VARS_TOKEN }}
