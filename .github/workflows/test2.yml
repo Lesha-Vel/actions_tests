@@ -30,11 +30,20 @@ jobs:
             echo image updated
             CHECK_RESULT="changed=true"
           fi
-          echo "PYTHON_IMAGE_VERSION=$IMAGE_VERSION"
-          echo "OLD VER=$PREVIOUS_IMAGE_VERSION"
+          echo "IMAGE_VERSION=$IMAGE_VERSION"
+          echo "PREVIOUS_IMAGE_VERSION=$PREVIOUS_IMAGE_VERSION"
           gh variable set PYTHON_IMAGE_VERSION -b "$IMAGE_VERSION"
 
           PREVIOUS_DISCORDPY_VERSION="${{ vars.DISCORDPY_VER }}"
+          DISCORDPY_VERSION=$(curl -s https://pypi.org/pypi/discord.py/json | jq -r .info.version)
+          if [ "$PREVIOUS_DISCORDPY_VERSION" != "$DISCORDPY_VERSION" ]; then
+            echo discord.py updated
+            CHECK_RESULT="changed=true"
+          fi
+          echo "DISCORDPY_VERSION=$DISCORDPY_VERSION"
+          echo "PREVIOUS_DISCORDPY_VERSION=$PREVIOUS_DISCORDPY_VERSION"
+          gh variable set DISCORDPY_VERSION -b "$DISCORDPY_VERSION"
+
           echo "$CHECK_RESULT" >> "$GITHUB_OUTPUT"
       - name: print previous step result
         run: |
