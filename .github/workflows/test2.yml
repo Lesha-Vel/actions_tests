@@ -84,6 +84,7 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          labels: org.opencontainers.image.description=description actually
       - name: Build and push Docker image
         id: push
         uses: docker/build-push-action@v7
