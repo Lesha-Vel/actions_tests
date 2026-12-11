@@ -69,6 +69,8 @@ jobs:
       attestations: write
       id-token: write
     steps:
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
       - name: Checkout repository
         uses: actions/checkout@v6
       - name: Log in to the Container registry
@@ -90,7 +92,7 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-      
+          platforms: linux/amd64,linux/arm64
       - name: Generate artifact attestation
         uses: actions/attest@v4
         with:
