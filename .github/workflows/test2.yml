@@ -1,11 +1,13 @@
 name: test2
 
-# todos
+# todos:
 # rebuild on saturdays
 # manual
-# also build for arm
+# description
 on:
-  [workflow_dispatch]
+  schedule:
+  - cron: "43 8,20 * * *"
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
