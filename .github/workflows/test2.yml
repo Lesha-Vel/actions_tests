@@ -3,6 +3,7 @@ name: test2
 # todos:
 # manual
 # description
+# status badge
 on:
   schedule:
   - cron: "43 8,20 * * *"
@@ -83,10 +84,12 @@ jobs:
       - name: Extract metadata (tags, labels) for Docker
         id: meta
         uses: docker/metadata-action@v6
+        env:
+          DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          # labels: org.opencontainers.image.description=description actually
-          # annotations: org.opencontainers.image.description=description actually
+          labels: org.opencontainers.image.description=description actually
+          annotations: org.opencontainers.image.description=description actually
       - name: Build and push Docker image
         id: push
         uses: docker/build-push-action@v7
@@ -94,7 +97,7 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-          labels: org.opencontainers.image.description=description actually
+          labels: ${{ steps.meta.outputs.labels }}
           annotations: org.opencontainers.image.description=description actually
           platforms: linux/amd64,linux/arm64
       - name: Generate artifact attestation
