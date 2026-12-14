@@ -1,7 +1,6 @@
 name: test2
 
 # todos:
-# rebuild on saturdays
 # manual
 # description
 on:
@@ -86,8 +85,8 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
-          labels: org.opencontainers.image.description=description actually
-          annotations: org.opencontainers.image.description=description actually
+          # labels: org.opencontainers.image.description=description actually
+          # annotations: org.opencontainers.image.description=description actually
       - name: Build and push Docker image
         id: push
         uses: docker/build-push-action@v7
@@ -95,8 +94,8 @@ jobs:
           context: .
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          annotations: ${{ steps.meta.outputs.annotations }}
+          labels: org.opencontainers.image.description=description actually
+          annotations: org.opencontainers.image.description=description actually
           platforms: linux/amd64,linux/arm64
       - name: Generate artifact attestation
         uses: actions/attest@v4
