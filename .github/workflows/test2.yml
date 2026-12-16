@@ -5,8 +5,8 @@ name: test2
 # description
 # status badge
 on:
-  schedule:
-  - cron: "43 8,20 * * *"
+  # schedule:
+  # - cron: "43 8,20 * * *"
   workflow_dispatch:
 
 env:
